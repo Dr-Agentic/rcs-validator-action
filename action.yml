@@ -1,0 +1,32 @@
+# RCS Message Validator — GitHub Action
+# This action validates RCS Business Messaging JSON templates against GSMA specs
+# Can be published to GitHub Marketplace as a free tool (drives traffic to paid offerings)
+
+name: 'RCS Message Validator'
+description: 'Validate RCS Business Messaging JSON templates against GSMA Universal Profile specifications'
+branding:
+  icon: 'check-circle'
+  color: 'blue'
+inputs:
+  template-path:
+    description: 'Path to RCS JSON template file or directory'
+    required: false
+    default: '.'
+  strict:
+    description: 'Enable strict validation (fail on warnings)'
+    required: false
+    default: 'false'
+  check-urls:
+    description: 'Verify media URLs are reachable (HTTPS only)'
+    required: false
+    default: 'false'
+outputs:
+  valid-count:
+    description: 'Number of valid templates'
+  invalid-count:
+    description: 'Number of invalid templates'
+  results:
+    description: 'JSON string with validation results'
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
